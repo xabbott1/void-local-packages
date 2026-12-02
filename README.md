@@ -4,6 +4,7 @@ Personal `xbps-src` package templates for Void Linux.
 
 ## Available Packages
 
+* **noctalia** (`5.6.0`) — Sleek and minimal desktop shell for Wayland (compiled from source with Meson).
 * **peazip** (`11.4.0`) — File archiver utility and GUI for 7z, RAR, TAR, and ZIP (configured to use Void's native `7zip`, `zstd`, and `brotli` packages).
 
 ## How to Build & Install
@@ -22,8 +23,7 @@ Personal `xbps-src` package templates for Void Linux.
 
 3. Copy the desired package template into `void-packages/srcpkgs/`, build, and install with `xi` (from `xtools`):
    ```bash
-   cp -r ../void-local-packages/srcpkgs/peazip srcpkgs/
-   ./xbps-src pkg peazip
-   xi peazip
+   cp -r ../void-local-packages/srcpkgs/<pkgname> srcpkgs/
+   ./xbps-src pkg <pkgname>
+   xi <pkgname>
    ```
-
