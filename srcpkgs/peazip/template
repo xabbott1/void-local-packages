@@ -1,0 +1,54 @@
+# Template file for 'peazip'
+pkgname=peazip
+version=11.4.0
+revision=1
+archs="x86_64"
+depends="gtk+ libX11 gdk-pixbuf pango cairo atk 7zip zstd brotli"
+short_desc="Free file archiver utility and GUI for 7z, RAR, TAR, and ZIP"
+maintainer="local <local@localhost>"
+license="LGPL-3.0-or-later"
+_gh="https://github.com"
+_repo="peazip/PeaZip"
+_site="peazip.github.io"
+homepage="https://${_site}/"
+distfiles="${_gh}/${_repo}/releases/download/${version}/peazip_portable-${version}.LINUX.GTK2.x86_64.tar.gz"
+checksum=6e0764f2e435f5676551e2bd88cc529c6bc5ad31d124512713c10b763b34a722
+nostrip=yes
+noverifyrdeps=yes
+
+do_install() {
+	vmkdir opt/peazip
+	vcopy "*" opt/peazip
+
+	# Replace bundled 7z, zstd, and brotli binaries with Void's native system packages
+	rm -rf "${DESTDIR}/opt/peazip/res/bin/7z" \
+	       "${DESTDIR}/opt/peazip/res/bin/zstd" \
+	       "${DESTDIR}/opt/peazip/res/bin/brotli"
+
+	vmkdir opt/peazip/res/bin/7z
+	ln -sf /usr/bin/7z "${DESTDIR}/opt/peazip/res/bin/7z/7z"
+
+	vmkdir opt/peazip/res/bin/zstd
+	ln -sf /usr/bin/zstd "${DESTDIR}/opt/peazip/res/bin/zstd/zstd"
+
+	vmkdir opt/peazip/res/bin/brotli
+	ln -sf /usr/bin/brotli "${DESTDIR}/opt/peazip/res/bin/brotli/brotli"
+
+	# Main executable symlink
+	vmkdir usr/bin
+	ln -sf /opt/peazip/peazip "${DESTDIR}/usr/bin/peazip"
+
+	# Desktop integration
+	if [ -f "${DESTDIR}/opt/peazip/res/share/batch/freedesktop_integration/peazip.desktop" ]; then
+		vinstall "${DESTDIR}/opt/peazip/res/share/batch/freedesktop_integration/peazip.desktop" 644 usr/share/applications
+	fi
+	if [ -f "${DESTDIR}/opt/peazip/res/share/icons/peazip.png" ]; then
+		vinstall "${DESTDIR}/opt/peazip/res/share/icons/peazip.png" 644 usr/share/pixmaps
+	fi
+}
+
+peazip_package() {
+	pkg_install() {
+		vmove all
+	}
+}
