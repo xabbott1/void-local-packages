@@ -1,0 +1,24 @@
+# Template file for 'YACReader'
+pkgname=YACReader
+version=10.5.1
+revision=1
+build_style=cmake
+configure_args="-DBUILD_TESTS=OFF -DDECOMPRESSION_BACKEND=libarchive
+ -DPDF_BACKEND=poppler"
+hostmakedepends="qt6-base qt6-tools"
+makedepends="qt6-base-devel qt6-base-private-devel qt6-declarative-devel
+ qt6-multimedia-devel qt6-speech-devel qt6-shadertools-devel
+ qt6-svg-devel qt6-qt5compat-devel
+ qt6-speech-plugin-flite qt6-speech-plugin-mock qt6-speech-plugin-speechd
+ poppler-qt6-devel libarchive-devel"
+short_desc="Cross-platform reader and manager for your digital comic library"
+maintainer="xabbott1 <an2g04xc8@mozmail.com>"
+license="GPL-3.0-or-later"
+homepage="http://yacreader.com/"
+changelog="https://raw.githubusercontent.com/YACReader/yacreader/master/CHANGELOG.md"
+distfiles="https://github.com/YACReader/yacreader/archive/${version}.tar.gz"
+checksum=a1b3982fd60d018f846ddcafe594498c4482a1f34d0519159806096db43196bd
+
+post_install() {
+	rm -rf "${DESTDIR}/usr/lib/systemd"
+}
