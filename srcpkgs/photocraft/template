@@ -1,0 +1,32 @@
+# Template file for 'photocraft'
+pkgname=photocraft
+version=0.23.1
+revision=1
+archs="x86_64 aarch64"
+create_wrksrc=yes
+depends="libX11 libxcb libXcursor libXi libxkbcommon libxkbcommon-x11 wayland vulkan-loader libglvnd"
+short_desc="Open-source photo editor written from scratch in pure Rust"
+maintainer="local <local@localhost>"
+license="MIT, Apache-2.0"
+homepage="https://getartcraft.com/apps/photocraft"
+changelog="https://github.com/storytold/photocraft/releases"
+
+case "$XBPS_TARGET_MACHINE" in
+	x86_64)
+		_arch=x86_64
+		checksum=4383aef67a07cc370ad250a6ed60015205d3e6c463faf3ff4b0f67b8178ccfc8
+		;;
+	aarch64)
+		_arch=aarch64
+		checksum=fcc81c38ae62c72fa9f4fd1ec3d18396493ba261662792d6995cc35905ce71d2
+		;;
+esac
+distfiles="https://github.com/storytold/photocraft/releases/download/v${version}/photocraft-${version}-linux-${_arch}.tar.gz"
+build_wrksrc="photocraft-${version}-linux-${_arch}"
+
+do_install() {
+	vbin bin/photocraft
+	vbin bin/photocraft-cli
+	vmkdir usr/share
+	vcopy share usr
+}
