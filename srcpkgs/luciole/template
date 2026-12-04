@@ -1,0 +1,29 @@
+# Template file for 'luciole'
+pkgname=luciole
+version=1.0.0
+revision=1
+build_style=meson
+archs="x86_64"
+hostmakedepends="pkg-config wayland-devel"
+makedepends="wayland-devel wayland-protocols libglvnd-devel
+ libglib-devel libcurl-devel libxml2-devel
+ freetype-devel fontconfig-devel cairo-devel pango-devel harfbuzz-devel
+ libxkbcommon-devel gdk-pixbuf-devel librsvg-devel libpng-devel
+ libarchive-devel liblzma-devel acl-devel tomlplusplus-devel json-c++ stb"
+depends="shared-mime-info gsettings-desktop-schemas dconf adwaita-icon-theme
+ gvfs gvfs-smb gvfs-afc gvfs-cdda gvfs-gphoto2 gvfs-mtp glib-networking
+ avahi udisks2 polkit xdg-desktop-portal
+ webp-pixbuf-loader libheif-pixbuf-loader libopenraw-pixbuf-loader
+ dejavu-fonts-ttf
+ ffmpeg ffmpegthumbnailer poppler-utils 7zip
+ bat bubblewrap"
+short_desc="Native Wayland file manager with previews, tabs and split views"
+maintainer="xabbott1 <an2g04xc8@mozmail.com>"
+license="MIT"
+homepage="https://github.com/noctalia-dev/luciole"
+changelog="https://github.com/noctalia-dev/luciole/releases"
+distfiles="https://github.com/noctalia-dev/luciole/releases/download/v${version}/${pkgname}-v${version}.tar.gz"
+checksum=4606e35906d659926cd9682e755a536ee391c7c2ad1f42ca9ab0552ac8c357a9
+
+# librsvg 2.59 headers trip -Wexpansion-to-defined under the project's -Werror.
+CXXFLAGS+=" -Wno-error=expansion-to-defined"
