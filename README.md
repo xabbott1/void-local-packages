@@ -6,6 +6,7 @@ Personal `xbps-src` package templates for Void Linux.
 
 * **noctalia** (`5.6.0`) — Sleek and minimal desktop shell for Wayland (compiled from source with Meson).
 * **peazip** (`11.4.0`) — File archiver utility and GUI for 7z, RAR, TAR, and ZIP (configured to use Void's native `7zip`, `zstd`, and `brotli` packages).
+* **photocraft** (`0.23.1`) — Open-source photo editor written from scratch in pure Rust (x86_64 and aarch64).
 
 ## How to Build & Install
 
