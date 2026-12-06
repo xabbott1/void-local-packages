@@ -1,0 +1,41 @@
+# Template file for 'upscayl'
+pkgname=upscayl
+version=2.15.0
+revision=1
+archs="x86_64"
+hostmakedepends="unzip"
+depends="vulkan-loader"
+short_desc="Free and Open Source AI Image Upscaler"
+maintainer="xabbott1 <an2g04xc8@mozmail.com>"
+license="AGPL-3.0-only"
+homepage="https://upscayl.org"
+distfiles="https://github.com/upscayl/upscayl/releases/download/v${version}/upscayl-${version}-linux.zip"
+checksum=3a43bfa80ba10a5ec1dcbbec9e6620b465f6aa541b7280b6bbabf8e306b67053
+nostrip=yes
+noshlibprovides=yes
+
+do_install() {
+	vmkdir opt/upscayl
+	vcopy "*" opt/upscayl
+	chmod 755 "${DESTDIR}/opt/upscayl/upscayl" \
+		"${DESTDIR}/opt/upscayl/resources/bin/upscayl-bin"
+
+	vmkdir usr/bin
+	ln -s /opt/upscayl/upscayl "${DESTDIR}/usr/bin/upscayl"
+
+	vmkdir usr/share/applications
+	cat > "${DESTDIR}/usr/share/applications/upscayl.desktop" <<-'EOF'
+	[Desktop Entry]
+	Name=Upscayl
+	Comment=Free and Open Source AI Image Upscaler
+	Exec=upscayl %U
+	Terminal=false
+	Type=Application
+	Icon=upscayl
+	Categories=Graphics;2DGraphics;RasterGraphics;ImageProcessing;
+	StartupWMClass=Upscayl
+	EOF
+
+	vinstall resources/512x512.png 644 usr/share/icons/hicolor/512x512/apps upscayl.png
+	vinstall resources/128x128.png 644 usr/share/icons/hicolor/128x128/apps upscayl.png
+}
