@@ -4,7 +4,7 @@ Personal `xbps-src` package templates for Void Linux.
 
 ## Available Packages
 
-* **ente-auth** (`4.4.27`) — Ente Auth two-factor authenticator (repacked from the upstream `.deb`; x86_64 only, pulls `gnome-keyring` for secure storage).
+* **ente-auth** (`4.4.27`) — Ente Auth two-factor authenticator (repacked from the upstream `.deb`; x86_64 only, uses KWallet's `ksecretd` for secure storage).
 * **luciole** (`1.0.0`) — Native Wayland file manager with previews, tabs and split views.
 * **noctalia** (`5.6.0`) — Sleek and minimal desktop shell for Wayland (compiled from source with Meson).
 * **peazip** (`11.4.0`) — File archiver utility and GUI for 7z, RAR, TAR, and ZIP (configured to use Void's native `7zip`, `zstd`, and `brotli` packages).
