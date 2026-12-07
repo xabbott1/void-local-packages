@@ -1,0 +1,36 @@
+# Template file for 'ente-auth'
+pkgname=ente-auth
+version=4.4.27
+revision=1
+archs="x86_64"
+short_desc="Open-source two-factor authenticator with encrypted backups"
+maintainer="local <local@localhost>"
+license="AGPL-3.0-only"
+homepage="https://ente.com/auth/"
+distfiles="https://github.com/ente-io/ente/releases/download/auth-v${version}/ente-auth-v${version}-x86_64.deb"
+checksum=252800cc91404de982a00b6174a8f79da3380754c7aba482544329f4d90edde2
+hostmakedepends="binutils tar zstd"
+depends="gnome-keyring gtk+3 libayatana-appindicator libcurl libsecret polkit sqlite"
+# Prebuilt Flutter bundle: keep it untouched and don't claim its bundled libs.
+nopie=yes
+nostrip=yes
+noshlibprovides=yes
+noverifyrdeps=yes
+ignore_elf_dirs="/usr/share/enteauth"
+
+do_extract() {
+	ar x "${XBPS_SRCDISTDIR}/${pkgname}-${version}/ente-auth-v${version}-x86_64.deb"
+	tar --zstd -xf data.tar.zst
+}
+
+do_install() {
+	vmkdir usr/share
+	vcopy usr/share/enteauth usr/share
+
+	vmkdir usr/share/applications
+	vinstall usr/share/applications/enteauth.desktop 644 usr/share/applications
+	vcopy usr/share/icons usr/share
+
+	vmkdir usr/bin
+	ln -sf /usr/share/enteauth/enteauth "${DESTDIR}/usr/bin/enteauth"
+}
