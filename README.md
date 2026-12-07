@@ -9,6 +9,7 @@ Personal `xbps-src` package templates for Void Linux.
 * **peazip** (`11.4.0`) — File archiver utility and GUI for 7z, RAR, TAR, and ZIP (configured to use Void's native `7zip`, `zstd`, and `brotli` packages).
 * **photocraft** (`0.23.1`) — Open-source photo editor written from scratch in pure Rust (x86_64 only).
 * **upscayl** (`2.15.0`) — Free and open-source AI image upscaler (prebuilt Electron bundle; x86_64 only, needs a Vulkan ICD for GPU acceleration).
+* **vesktop** (`1.7.2`) — Custom Discord desktop client (repacked from the upstream `.deb`; x86_64 verified, aarch64 templated).
 * **YACReader** (`10.5.1`) — Comic reader and library manager (CMake/Qt6 build with libarchive and Poppler PDF backends; overrides the older template in `void-packages`).
 
 ## How to Build & Install
