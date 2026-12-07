@@ -1,0 +1,36 @@
+# Template file for 'localsend'
+pkgname=localsend
+version=1.19.0
+revision=1
+archs="x86_64"
+short_desc="Open-source cross-platform alternative to AirDrop"
+maintainer="local <local@localhost>"
+license="Apache-2.0"
+homepage="https://localsend.org/"
+distfiles="https://github.com/localsend/localsend/releases/download/v${version}/LocalSend-${version}-linux-x86-64.deb"
+checksum=f2cc2d1f8a2542799576e4c1cc61ed1f35c6a7dba2f375870e8500eab6fbfe66
+hostmakedepends="binutils tar zstd"
+depends="gtk+3 libayatana-appindicator libglvnd xdg-user-dirs"
+# Prebuilt Flutter bundle: keep it untouched and don't claim its bundled libs.
+nopie=yes
+nostrip=yes
+noshlibprovides=yes
+noverifyrdeps=yes
+
+do_extract() {
+	ar x "${XBPS_SRCDISTDIR}/${pkgname}-${version}/LocalSend-${version}-linux-x86-64.deb"
+	tar --zstd -xf data.tar.zst
+}
+
+do_install() {
+	vmkdir opt
+	vcopy opt/localsend_app opt
+
+	vmkdir usr/share
+	vcopy usr/share/icons usr/share
+	vmkdir usr/share/applications
+	vinstall usr/share/applications/org.localsend.localsend_app.desktop 644 usr/share/applications
+
+	vmkdir usr/bin
+	ln -sf /opt/localsend_app/localsend_app "${DESTDIR}/usr/bin/localsend_app"
+}
