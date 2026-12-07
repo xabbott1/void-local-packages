@@ -1,0 +1,46 @@
+# Template file for 'joplin'
+pkgname=joplin
+version=3.7.24
+revision=1
+create_wrksrc=yes
+archs="x86_64"
+nostrip=yes
+nodebug=yes
+short_desc="Privacy-focused note taking and to-do application"
+maintainer="xabbott <xabbott@localhost>"
+license="AGPL-3.0-or-later"
+homepage="https://joplinapp.org/"
+distfiles="https://objects.joplinusercontent.com/v${version}/Joplin-${version}.AppImage"
+checksum=64d544b8c865b53d975d1cc9438300465be860dfd9b6c7d4bb6f66a9f3777584
+depends="desktop-file-utils hicolor-icon-theme"
+
+# The AppImage is already what we ship; xbps-src cannot unpack it itself
+skip_extraction="Joplin-${version}.AppImage"
+
+do_extract() {
+	# The AppImage unpacks its own SquashFS, so no FUSE is needed
+	cp "${XBPS_SRCDISTDIR}/${pkgname}-${version}/Joplin-${version}.AppImage" .
+	chmod +x Joplin-${version}.AppImage
+	./Joplin-${version}.AppImage --appimage-extract
+	rm -f Joplin-${version}.AppImage
+}
+
+do_install() {
+	vmkdir usr/lib/joplin
+	vcopy squashfs-root/* usr/lib/joplin
+	rm ${DESTDIR}/usr/lib/joplin/appimagekit-joplin.desktop
+
+	# Upstream's desktop entry points Exec at AppRun next to itself
+	vsed -i "s|^Exec=.*|Exec=/usr/lib/joplin/AppRun %U|" squashfs-root/appimagekit-joplin.desktop
+	vmkdir usr/share/applications
+	vinstall squashfs-root/appimagekit-joplin.desktop 644 usr/share/applications joplin.desktop
+
+	vmkdir usr/share/icons
+	vcopy squashfs-root/usr/share/icons/hicolor usr/share/icons
+
+	vlicense squashfs-root/LICENSE.electron.txt
+	vlicense squashfs-root/LICENSES.chromium.html
+
+	vmkdir usr/bin
+	ln -s /usr/lib/joplin/AppRun ${DESTDIR}/usr/bin/joplin
+}
