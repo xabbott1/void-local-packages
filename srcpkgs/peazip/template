@@ -1,6 +1,6 @@
 # Template file for 'peazip'
 pkgname=peazip
-version=11.4.0
+version=11.5.0
 revision=1
 archs="x86_64"
 depends="gtk+ libX11 gdk-pixbuf pango cairo atk 7zip zstd brotli"
@@ -12,7 +12,7 @@ _repo="peazip/PeaZip"
 _site="peazip.github.io"
 homepage="https://${_site}/"
 distfiles="${_gh}/${_repo}/releases/download/${version}/peazip_portable-${version}.LINUX.GTK2.x86_64.tar.gz"
-checksum=6e0764f2e435f5676551e2bd88cc529c6bc5ad31d124512713c10b763b34a722
+checksum=cf2e1c0c9fb22a3fefaf14bdd748895307149619583faca07926ec2fcbc84149
 nostrip=yes
 noverifyrdeps=yes
 
