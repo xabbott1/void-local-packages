@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
 # Compare template versions with the latest upstream GitHub release.
 # Exits non-zero if any package has an update. GITHUB_TOKEN raises the API rate limit.
+# --notify: also send a desktop notification listing the available updates.
 set -uo pipefail
 cd "$(dirname "$0")"
+
+notify=0
+case ${1:-} in
+	-n|--notify) notify=1 ;;
+esac
 
 api() {
 	if [ -n "${GITHUB_TOKEN:-}" ]; then
@@ -19,6 +25,7 @@ latest_tag() {
 }
 
 updates=0
+notes=""
 printf '%-16s %-10s %-10s %s\n' PACKAGE CURRENT LATEST STATUS
 for t in srcpkgs/*/template; do
 	pkg=$(basename "$(dirname "$t")")
@@ -58,9 +65,19 @@ for t in srcpkgs/*/template; do
 	else
 		status=UPDATE
 		updates=$((updates + 1))
+		notes+="$pkg $version -> $latest"$'\n'
 	fi
 	printf '%-16s %-10s %-10s %s\n' "$pkg" "$version" "$latest" "$status"
 done
 
-[ "$updates" -eq 0 ] || echo "$updates update(s) available"
-[ "$updates" -eq 0 ]
+if [ "$updates" -eq 0 ]; then
+	exit 0
+fi
+echo "$updates update(s) available"
+if [ "$notify" -eq 1 ]; then
+	# Cron-style environments lack the session bus; point at the user's own.
+	export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$UID}
+	export DBUS_SESSION_BUS_ADDRESS=${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}
+	notify-send -a void-local-packages "Package updates available" "$notes" || true
+fi
+exit 1
