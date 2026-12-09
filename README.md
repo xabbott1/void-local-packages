@@ -18,7 +18,7 @@ Personal `xbps-src` package templates for Void Linux.
 
 ## Checking for Updates
 
-Run `./check-updates.sh` to compare each template version against the latest upstream GitHub release (set `GITHUB_TOKEN` to avoid the unauthenticated API rate limit; pass `--notify` to also send a desktop notification).
+Run `./check-updates.sh` to compare each template version against the latest upstream GitHub release (reuses `gh`'s token, or set `GITHUB_TOKEN`, to avoid the anonymous API rate limit; pass `--notify` to also send a desktop notification). `--cache` runs the check and stores the results; `--cached` prints them instantly, which is what the `xbps-install` shell hook uses.
 
 ## How to Build & Install
 

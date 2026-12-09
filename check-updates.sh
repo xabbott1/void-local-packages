@@ -1,14 +1,33 @@
 #!/usr/bin/env bash
 # Compare template versions with the latest upstream GitHub release.
 # Exits non-zero if any package has an update. GITHUB_TOKEN raises the API rate limit.
-# --notify: also send a desktop notification listing the available updates.
+#
+#   (default)   live check, print results
+#   --cache     live check, print results and store them in the cache file
+#   --cached    print the cached results instantly (exit 1 if they contain updates)
+#   --notify    live check, plus a desktop notification when updates exist
 set -uo pipefail
 cd "$(dirname "$0")"
 
+cache_file=${XDG_CACHE_HOME:-$HOME/.cache}/void-local-packages/updates.txt
 notify=0
+mode=live
 case ${1:-} in
-	-n|--notify) notify=1 ;;
+	--cache)  mode=cache ;;
+	--cached) mode=cached ;;
+	--notify) notify=1 ;;
 esac
+
+if [ "$mode" = cached ]; then
+	if [ ! -f "$cache_file" ]; then
+		echo "No cached check yet; run './check-updates.sh --cache' once."
+		exit 1
+	fi
+	printf 'Cached check from %s\n\n' "$(date -r "$cache_file" '+%Y-%m-%d %H:%M %Z')"
+	cat "$cache_file"
+	grep -q ' UPDATE$' "$cache_file" && exit 1
+	exit 0
+fi
 
 api() {
 	if [ -n "${GITHUB_TOKEN:-}" ]; then
@@ -18,15 +37,30 @@ api() {
 	fi
 }
 
+# Anonymous GitHub allows only 60 requests/hour per IP; reuse gh's token if logged in.
+if [ -z "${GITHUB_TOKEN:-}" ] && command -v gh >/dev/null 2>&1; then
+	GITHUB_TOKEN=$(gh auth token 2>/dev/null) || GITHUB_TOKEN=
+fi
+
+tags_from() {
+	local url=$1 tags
+	tags=$(api "$url" 2>/dev/null | grep -o '"tag_name": "[^"]*"' | cut -d'"' -f4)
+	if [ -z "$tags" ]; then
+		# Occasional 403s from shared IPs; one retry is enough for a daily job.
+		sleep 2
+		tags=$(api "$url" 2>/dev/null | grep -o '"tag_name": "[^"]*"' | cut -d'"' -f4)
+	fi
+	printf '%s\n' "$tags"
+}
+
 latest_tag() {
-	local repo=$1
-	api "https://api.github.com/repos/$repo/releases/latest" |
-		grep -o '"tag_name": "[^"]*"' | head -1 | cut -d'"' -f4
+	tags_from "https://api.github.com/repos/$1/releases/latest" | head -1
 }
 
 updates=0
+failures=0
 notes=""
-printf '%-16s %-10s %-10s %s\n' PACKAGE CURRENT LATEST STATUS
+report=$(printf '%-16s %-10s %-10s %s' PACKAGE CURRENT LATEST STATUS)$'\n'
 for t in srcpkgs/*/template; do
 	pkg=$(basename "$(dirname "$t")")
 
@@ -41,14 +75,13 @@ for t in srcpkgs/*/template; do
 		joplin) repo=laurent22/joplin ;;
 	esac
 	if [ -z "$repo" ]; then
-		printf '%-16s %-10s %-10s %s\n' "$pkg" "$version" "-" "no GitHub repo found"
+		report+=$(printf '%-16s %-10s %-10s %s' "$pkg" "$version" "-" "no GitHub repo found")$'\n'
 		continue
 	fi
 
 	if [ "$pkg" = ente-auth ]; then
 		# Ente tags mobile, desktop and auth releases together; auth ones are auth-v*.
-		tag=$(api "https://api.github.com/repos/$repo/releases?per_page=100" |
-			grep -o '"tag_name": "auth-v[^"]*"' | head -1 | cut -d'"' -f4)
+		tag=$(tags_from "https://api.github.com/repos/$repo/releases?per_page=100" | grep -m1 '^auth-v')
 		latest=${tag#auth-v}
 	else
 		latest=$(latest_tag "$repo")
@@ -56,7 +89,8 @@ for t in srcpkgs/*/template; do
 	fi
 
 	if [ -z "$latest" ]; then
-		printf '%-16s %-10s %-10s %s\n' "$pkg" "$version" "-" "check failed ($repo)"
+		report+=$(printf '%-16s %-10s %-10s %s' "$pkg" "$version" "-" "check failed ($repo)")$'\n'
+		failures=$((failures + 1))
 		continue
 	fi
 
@@ -67,10 +101,23 @@ for t in srcpkgs/*/template; do
 		updates=$((updates + 1))
 		notes+="$pkg $version -> $latest"$'\n'
 	fi
-	printf '%-16s %-10s %-10s %s\n' "$pkg" "$version" "$latest" "$status"
+	report+=$(printf '%-16s %-10s %-10s %s' "$pkg" "$version" "$latest" "$status")$'\n'
 done
 
+printf '%s' "$report"
+
+if [ "$mode" = cache ]; then
+	if [ "$failures" -gt 0 ]; then
+		# Keep the previous results rather than caching a half-broken check.
+		echo "Not updating cache: $failures check(s) failed." >&2
+	else
+		mkdir -p "$(dirname "$cache_file")"
+		printf '%s' "$report" >"$cache_file.new" && mv -f "$cache_file.new" "$cache_file"
+	fi
+fi
+
 if [ "$updates" -eq 0 ]; then
+	[ "$failures" -eq 0 ] || exit 1
 	exit 0
 fi
 echo "$updates update(s) available"
