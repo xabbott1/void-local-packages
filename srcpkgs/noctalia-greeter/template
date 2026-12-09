@@ -1,0 +1,24 @@
+# Template file for 'noctalia-greeter'
+pkgname=noctalia-greeter
+version=1.7.2
+revision=1
+build_style=meson
+hostmakedepends="pkg-config wayland-devel"
+makedepends="cairo-devel fontconfig-devel freetype-devel glib-devel json-c++
+ libglvnd-devel libinput-devel libjxl-devel librsvg-devel libwebp-devel
+ libxkbcommon-devel libxml2-devel pango-devel stb tomlplusplus-devel
+ wayland-devel wayland-protocols wlroots0.20-devel"
+short_desc="Minimal login greeter for greetd matching the Noctalia look"
+depends="greetd dbus"
+maintainer="xabbott1 <an2g04xc8@mozmail.com>"
+license="MIT"
+homepage="https://github.com/noctalia-dev/noctalia-greeter"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=bec4e3bc62448ec46f39daf324245e4df9bcc4e4f1ae4b503d13d840bf99747b
+make_dirs="/var/lib/noctalia-greeter 0750 _greeter _greeter"
+
+post_install() {
+	# Upstream drop-in hardcodes greeter:greeter; Void's session user is _greeter.
+	rm -f "${DESTDIR}/usr/lib/tmpfiles.d/noctalia-greeter.conf"
+	vlicense LICENSE
+}
