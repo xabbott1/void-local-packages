@@ -7,14 +7,18 @@ Personal `xbps-src` package templates for Void Linux.
 * **ente-auth** (`4.4.27`) — Ente Auth two-factor authenticator (repacked from the upstream `.deb`; x86_64 only, uses KWallet's `ksecretd` for secure storage).
 * **localsend** (`1.19.0`) — Open-source AirDrop alternative for sharing files over the local network (repacked from the upstream `.deb`; x86_64 only).
 * **joplin** (`3.7.24`) — Privacy-focused note taking and to-do application (repacked from the official AppImage; x86_64 only).
-* **luciole** (`1.0.0`) — Native Wayland file manager with previews, tabs and split views.
+* **luciole** (`1.1.0`) — Native Wayland file manager with previews, tabs and split views.
 * **noctalia** (`5.7.0`) — Sleek and minimal desktop shell for Wayland (compiled from source with Meson).
 * **noctalia-greeter** (`1.7.2`) — Minimal login greeter for `greetd` matching the Noctalia look (Meson build; runs as the `_greeter` user).
-* **peazip** (`11.4.0`) — File archiver utility and GUI for 7z, RAR, TAR, and ZIP (configured to use Void's native `7zip`, `zstd`, and `brotli` packages).
-* **photocraft** (`0.24.3`) — Open-source photo editor written from scratch in pure Rust (x86_64 only).
+* **peazip** (`11.5.0`) — File archiver utility and GUI for 7z, RAR, TAR, and ZIP (configured to use Void's native `7zip`, `zstd`, and `brotli` packages).
+* **photocraft** (`0.24.4`) — Open-source photo editor written from scratch in pure Rust (x86_64 only).
 * **upscayl** (`2.15.0`) — Free and open-source AI image upscaler (prebuilt Electron bundle; x86_64 only, needs a Vulkan ICD for GPU acceleration).
 * **vesktop** (`1.7.2`) — Custom Discord desktop client (repacked from the upstream `.deb`; x86_64 verified, aarch64 templated).
 * **YACReader** (`10.5.1`) — Comic reader and library manager (CMake/Qt6 build with libarchive and Poppler PDF backends; overrides the older template in `void-packages`).
+
+## Checking for Updates
+
+Run `./check-updates.sh` to compare each template version against the latest upstream GitHub release (set `GITHUB_TOKEN` to avoid the unauthenticated API rate limit).
 
 ## How to Build & Install
 
