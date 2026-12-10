@@ -1,7 +1,7 @@
 # Template file for 'YACReader'
 pkgname=YACReader
 version=10.5.1
-revision=1
+revision=2
 build_style=cmake
 configure_args="-DBUILD_TESTS=OFF -DDECOMPRESSION_BACKEND=libarchive
  -DPDF_BACKEND=poppler"
@@ -11,6 +11,7 @@ makedepends="qt6-base-devel qt6-base-private-devel qt6-declarative-devel
  qt6-svg-devel qt6-qt5compat-devel
  qt6-speech-plugin-flite qt6-speech-plugin-mock qt6-speech-plugin-speechd
  poppler-qt6-devel libarchive-devel"
+depends="qt6-plugin-sqlite"
 short_desc="Cross-platform reader and manager for your digital comic library"
 maintainer="xabbott1 <an2g04xc8@mozmail.com>"
 license="GPL-3.0-or-later"
