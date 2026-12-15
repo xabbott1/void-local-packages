@@ -19,7 +19,7 @@ _repo="noctalia-dev/noctalia"
 _site="noctalia.dev"
 homepage="https://${_site}/"
 distfiles="${_gh}/${_repo}/archive/refs/tags/v${version}.tar.gz"
-checksum=b679cdf0245aecaaa4e988a74481fd65a2f21bd4a5442cedd7ee7d19a171430a
+checksum=94f50753f26c9ff382b09e9c9e63389a090bc547611e370e9d35a7bb5c3af0fc
 
 post_install() {
 	vlicense LICENSE
