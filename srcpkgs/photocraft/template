@@ -1,6 +1,6 @@
 # Template file for 'photocraft'
 pkgname=photocraft
-version=0.24.5
+version=0.24.6
 revision=1
 archs="x86_64"
 create_wrksrc=yes
@@ -12,7 +12,7 @@ homepage="https://getartcraft.com/apps/photocraft"
 changelog="https://github.com/storytold/photocraft/releases"
 
 _arch=x86_64
-checksum=b7697f9eda3fd40eaf834f32eea0e249a0d0161e0e507ae8d7bee46bd7dc7815
+checksum=b4fe2594df1481a3c24348ecfaab2611e8594f757373b70975f5802635a27859
 distfiles="https://github.com/storytold/photocraft/releases/download/v${version}/photocraft-${version}-linux-${_arch}.tar.gz"
 build_wrksrc="photocraft-${version}-linux-${_arch}"
 

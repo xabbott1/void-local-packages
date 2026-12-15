@@ -1,6 +1,6 @@
 # Template file for 'localsend'
 pkgname=localsend
-version=1.19.0
+version=1.19.1
 revision=1
 archs="x86_64"
 short_desc="Open-source cross-platform alternative to AirDrop"
@@ -8,7 +8,7 @@ maintainer="local <local@localhost>"
 license="Apache-2.0"
 homepage="https://localsend.org/"
 distfiles="https://github.com/localsend/localsend/releases/download/v${version}/LocalSend-${version}-linux-x86-64.deb"
-checksum=f2cc2d1f8a2542799576e4c1cc61ed1f35c6a7dba2f375870e8500eab6fbfe66
+checksum=18b5973b332144b75470f1a28d51321da33ba698e286211226fe5278a0181ef8
 hostmakedepends="binutils tar zstd"
 depends="gtk+3 libayatana-appindicator libglvnd xdg-user-dirs"
 # Prebuilt Flutter bundle: keep it untouched and don't claim its bundled libs.

@@ -1,6 +1,6 @@
 # Template file for 'luciole'
 pkgname=luciole
-version=1.1.0
+version=1.2.0
 revision=1
 build_style=meson
 archs="x86_64"
@@ -23,7 +23,7 @@ license="MIT"
 homepage="https://github.com/noctalia-dev/luciole"
 changelog="https://github.com/noctalia-dev/luciole/releases"
 distfiles="https://github.com/noctalia-dev/luciole/releases/download/v${version}/${pkgname}-v${version}.tar.gz"
-checksum=a5ebe6f9d1dcf273e0cfe369e8f4399e7ce52df02075092dbf4b8df003f751ca
+checksum=2c6c80858ddfc7512be5df59e91c80ab926315ff26747c37e75395b1fdbbfed4
 
 # librsvg 2.59 headers trip -Wexpansion-to-defined under the project's -Werror.
 CXXFLAGS+=" -Wno-error=expansion-to-defined"
