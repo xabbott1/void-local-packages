@@ -1,0 +1,20 @@
+# Template file for 'vm-curator'
+pkgname=vm-curator
+version=1.5.0
+revision=1
+build_style=cargo
+hostmakedepends="pkg-config"
+makedepends="eudev-libudev-devel"
+depends="qemu-system-amd64 qemu-img bash"
+short_desc="TUI application to manage QEMU VM library"
+maintainer="xabbott1 <an2g04xc8@mozmail.com>"
+license="MIT"
+homepage="https://github.com/mroboff/vm-curator"
+changelog="https://raw.githubusercontent.com/mroboff/vm-curator/main/CHANGELOG.md"
+distfiles="https://github.com/mroboff/vm-curator/archive/refs/tags/v${version}.tar.gz"
+checksum=8049fc7bf1990734f9786de669353a05b3a4a3a25e98f1059a1e9da0225d8b91
+
+post_install() {
+	vlicense LICENSE
+	vdoc README.md
+}
