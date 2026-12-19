@@ -69,23 +69,32 @@ for t in srcpkgs/*/template; do
 	meta=$( set +u; source "$t"; printf '%s|%s|%s' "$version" "$homepage" "$distfiles" )
 	version=${meta%%|*}; rest=${meta#*|}; homepage=${rest%%|*}; distfiles=${rest#*|}
 
-	repo=$(grep -oE 'github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+' <<<"$distfiles $homepage" |
-		head -1 | cut -d/ -f2-3)
-	case $pkg in
-		joplin) repo=laurent22/joplin ;;
-	esac
-	if [ -z "$repo" ]; then
-		report+=$(printf '%-16s %-10s %-10s %s' "$pkg" "$version" "-" "no GitHub repo found")$'\n'
-		continue
-	fi
-
-	if [ "$pkg" = ente-auth ]; then
-		# Ente tags mobile, desktop and auth releases together; auth ones are auth-v*.
-		tag=$(tags_from "https://api.github.com/repos/$repo/releases?per_page=100" | grep -m1 '^auth-v')
-		latest=${tag#auth-v}
+	latest=
+	if [ "$pkg" = tmog ]; then
+		# Platform versions differ, so read the Linux tarball link from the homepage.
+		repo=tmog.org
+		latest=$(curl -fsSL https://tmog.org/ 2>/dev/null |
+			grep -oE 'TaskManagerOG-[0-9.]+-linux-x86_64\.tar\.gz' | head -1 |
+			sed -E 's/^TaskManagerOG-([0-9.]+)-.*/\1/')
 	else
-		latest=$(latest_tag "$repo")
-		latest=${latest#v}
+		repo=$(grep -oE 'github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+' <<<"$distfiles $homepage" |
+			head -1 | cut -d/ -f2-3)
+		case $pkg in
+			joplin) repo=laurent22/joplin ;;
+		esac
+		if [ -z "$repo" ]; then
+			report+=$(printf '%-16s %-10s %-10s %s' "$pkg" "$version" "-" "no GitHub repo found")$'\n'
+			continue
+		fi
+
+		if [ "$pkg" = ente-auth ]; then
+			# Ente tags mobile, desktop and auth releases together; auth ones are auth-v*.
+			tag=$(tags_from "https://api.github.com/repos/$repo/releases?per_page=100" | grep -m1 '^auth-v')
+			latest=${tag#auth-v}
+		else
+			latest=$(latest_tag "$repo")
+			latest=${latest#v}
+		fi
 	fi
 
 	if [ -z "$latest" ]; then
