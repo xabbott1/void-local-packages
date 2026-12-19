@@ -31,9 +31,9 @@ fi
 
 api() {
 	if [ -n "${GITHUB_TOKEN:-}" ]; then
-		curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" "$@"
+		curl -fsSL --max-time 30 -H "Authorization: Bearer $GITHUB_TOKEN" "$@"
 	else
-		curl -fsSL "$@"
+		curl -fsSL --max-time 30 "$@"
 	fi
 }
 
@@ -73,9 +73,13 @@ for t in srcpkgs/*/template; do
 	if [ "$pkg" = tmog ]; then
 		# Platform versions differ, so read the Linux tarball link from the homepage.
 		repo=tmog.org
-		latest=$(curl -fsSL https://tmog.org/ 2>/dev/null |
+		latest=$(curl -fsSL --max-time 30 https://tmog.org/ 2>/dev/null |
 			grep -oE 'TaskManagerOG-[0-9.]+-linux-x86_64\.tar\.gz' | head -1 |
 			sed -E 's/^TaskManagerOG-([0-9.]+)-.*/\1/')
+		if [ -z "$latest" ]; then
+			report+=$(printf '%-16s %-10s %-10s %s' "$pkg" "$version" "-" "Unknown")$'\n'
+			continue
+		fi
 	else
 		repo=$(grep -oE 'github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+' <<<"$distfiles $homepage" |
 			head -1 | cut -d/ -f2-3)
