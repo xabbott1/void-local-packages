@@ -1,0 +1,36 @@
+# Template file for 'tmog'
+pkgname=tmog
+version=1.1.1
+revision=1
+archs="x86_64"
+depends="qt6-core qt6-gui qt6-widgets qt6-svg qt6-network"
+short_desc="Native system monitor and task manager"
+maintainer="xabbott <xabbott@localhost>"
+license="custom:Proprietary"
+# Personal use only; license forbids public redistribution.
+homepage="https://tmog.org/"
+distfiles="https://tmog.org/downloads/TaskManagerOG-${version}-linux-x86_64.tar.gz"
+checksum=38480031482ca1ca9d98953bcccad64de547b8adc4bc4bb679cb71767db9c1b0
+# Prebuilt Qt 6 binaries: keep the upstream bundle untouched.
+nopie=yes
+nostrip=yes
+noshlibprovides=yes
+noverifyrdeps=yes
+
+do_install() {
+	vmkdir opt/tmog
+	vcopy "*" opt/tmog
+
+	vmkdir usr/bin
+	ln -sf /opt/tmog/bin/tmog-task-manager "${DESTDIR}/usr/bin/tmog-task-manager"
+
+	vmkdir usr/share/applications
+	vinstall share/applications/com.tmog.taskmanager.desktop 644 usr/share/applications
+	vmkdir usr/share/icons
+	vcopy share/icons/hicolor usr/share/icons
+	vmkdir usr/share/metainfo
+	vinstall share/metainfo/com.tmog.taskmanager.metainfo.xml 644 usr/share/metainfo
+	vmkdir usr/share/man/man1
+	vinstall share/man/man1/tmog-task-manager.1.gz 644 usr/share/man/man1
+	vlicense share/doc/tmog/LICENSE.txt
+}

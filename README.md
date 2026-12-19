@@ -12,6 +12,7 @@ Personal `xbps-src` package templates for Void Linux.
 * **noctalia-greeter** (`1.7.3`) — Minimal login greeter for `greetd` matching the Noctalia look (Meson build; runs as the `_greeter` user).
 * **peazip** (`11.5.0`) — File archiver utility and GUI for 7z, RAR, TAR, and ZIP (configured to use Void's native `7zip`, `zstd`, and `brotli` packages).
 * **photocraft** (`0.24.6`) — Open-source photo editor written from scratch in pure Rust (x86_64 only).
+* **tmog** (`1.1.1`) — Native system monitor and task manager (prebuilt Qt 6 binary; x86_64 only, proprietary free edition, personal use only).
 * **upscayl** (`2.15.0`) — Free and open-source AI image upscaler (prebuilt Electron bundle; x86_64 only, needs a Vulkan ICD for GPU acceleration).
 * **vesktop** (`1.7.2`) — Custom Discord desktop client (repacked from the upstream `.deb`; x86_64 verified, aarch64 templated).
 * **vm-curator** (`1.5.0`) — TUI application to manage a QEMU VM library (compiled from source; depends on `qemu-system-amd64`, `qemu-img`, and `bash`).
