@@ -1,0 +1,44 @@
+# Template file for 'opencode-desktop'
+pkgname=opencode-desktop
+version=2.6.6
+revision=1
+archs="x86_64 aarch64"
+short_desc="Native desktop client for the OpenCode coding agent"
+maintainer="local <local@localhost>"
+license="MIT"
+homepage="https://opencode.ai"
+changelog="https://github.com/anomalyco/opencode/releases"
+
+_checksum_amd64=be39967703c866ae75b9fe7cb30be967316b3bba93a506536f5f57f13e3fc98a
+_checksum_arm64=5aa1540be3658a0d4a89bfd71e9469e214bfc18508b14b637e4bd4d47fe2c031
+case "$XBPS_TARGET_MACHINE" in
+	x86_64*) _deb_arch=amd64; checksum="$_checksum_amd64" ;;
+	aarch64*) _deb_arch=arm64; checksum="$_checksum_arm64" ;;
+	*) broken="Unsupported architecture: $XBPS_TARGET_MACHINE" ;;
+esac
+
+distfiles="https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-desktop-linux-${_deb_arch}.deb"
+hostmakedepends="binutils tar xz"
+depends="alsa-lib at-spi2-atk atk cairo dbus-libs fontconfig
+ libcups libdrm libgbm libgcc libpulseaudio libstdc++ libX11
+ libXcomposite libXdamage libXfixes libxkbcommon libxkbcommon-x11
+ libXrandr nss nspr pango vulkan-loader wayland"
+# Prebuilt binary bundle: keep it untouched and don't claim its bundled libs.
+nopie=yes
+nostrip=yes
+noshlibprovides=yes
+noverifyrdeps=yes
+
+do_extract() {
+	ar x "${XBPS_SRCDISTDIR}/${pkgname}-${version}/opencode-desktop-linux-${_deb_arch}.deb"
+	tar xJf data.tar.xz
+}
+
+do_install() {
+	vcopy opt /
+	vcopy usr /
+
+	vlicense usr/share/doc/opencode/LICENSE
+	vdoc usr/share/doc/opencode/THIRD_PARTY_NOTICES.md
+	rm -rf "${DESTDIR}/usr/share/doc/opencode"
+}

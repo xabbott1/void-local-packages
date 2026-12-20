@@ -10,6 +10,7 @@ Personal `xbps-src` package templates for Void Linux.
 * **luciole** (`1.2.0`) — Native Wayland file manager with previews, tabs and split views.
 * **noctalia** (`5.8.0`) — Sleek and minimal desktop shell for Wayland (compiled from source with Meson).
 * **noctalia-greeter** (`1.7.3`) — Minimal login greeter for `greetd` matching the Noctalia look (Meson build; runs as the `_greeter` user).
+* **opencode-desktop** (`2.6.6`) — Native desktop client for the OpenCode coding agent (repacked from the upstream `.deb`; x86_64 and aarch64, glibc only, needs a Vulkan ICD).
 * **peazip** (`11.5.0`) — File archiver utility and GUI for 7z, RAR, TAR, and ZIP (configured to use Void's native `7zip`, `zstd`, and `brotli` packages).
 * **photocraft** (`0.24.6`) — Open-source photo editor written from scratch in pure Rust (x86_64 only).
 * **tmog** (`1.1.1`) — Native system monitor and task manager (prebuilt Qt 6 binary; x86_64 only, proprietary free edition, personal use only).
