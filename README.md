@@ -16,7 +16,7 @@ Personal `xbps-src` package templates for Void Linux.
 * **upscayl** (`2.15.0`) — Free and open-source AI image upscaler (prebuilt Electron bundle; x86_64 only, needs a Vulkan ICD for GPU acceleration).
 * **vesktop** (`1.7.2`) — Custom Discord desktop client (repacked from the upstream `.deb`; x86_64 verified, aarch64 templated).
 * **vm-curator** (`1.5.0`) — TUI application to manage a QEMU VM library (compiled from source; depends on `qemu-system-amd64`, `qemu-img`, and `bash`).
-* **YACReader** (`10.5.1`) — Comic reader and library manager (CMake/Qt6 build with libarchive and Poppler PDF backends; overrides the older template in `void-packages`).
+* **YACReader** (`10.6.0`) — Comic reader and library manager (CMake/Qt6 build with libarchive and Poppler PDF backends; overrides the older template in `void-packages`).
 
 ## Checking for Updates
 

@@ -1,7 +1,7 @@
 # Template file for 'YACReader'
 pkgname=YACReader
-version=10.5.1
-revision=2
+version=10.6.0
+revision=1
 build_style=cmake
 configure_args="-DBUILD_TESTS=OFF -DDECOMPRESSION_BACKEND=libarchive
  -DPDF_BACKEND=poppler"
@@ -18,7 +18,7 @@ license="GPL-3.0-or-later"
 homepage="http://yacreader.com/"
 changelog="https://raw.githubusercontent.com/YACReader/yacreader/master/CHANGELOG.md"
 distfiles="https://github.com/YACReader/yacreader/archive/${version}.tar.gz"
-checksum=a1b3982fd60d018f846ddcafe594498c4482a1f34d0519159806096db43196bd
+checksum=7ec55bb41869de15ed5ef83856d8c8cefcd317691a27f3601fe0d050b77499e0
 
 post_install() {
 	rm -rf "${DESTDIR}/usr/lib/systemd"
