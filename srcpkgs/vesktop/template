@@ -1,6 +1,6 @@
 # Template file for 'vesktop'
 pkgname=vesktop
-version=1.7.2
+version=1.7.3
 revision=1
 archs="x86_64 aarch64"
 short_desc="Custom Discord desktop client"
@@ -8,8 +8,8 @@ maintainer="local <local@localhost>"
 license="GPL-3.0-or-later"
 homepage="https://vencord.dev/"
 
-_checksum_amd64=a7cf16d453d26d3401350c27b8d34d8e35a0af68027df95139750b8b7c9e3df9
-_checksum_arm64=ed80584e9525d8e1a464e2dec54573a9fee1a1b7d9ae2e8dfc844749eb88ad23
+_checksum_amd64=10f644c5c2a1ee2532d0b6ddfdeadaaabf4f7c53936876e07c56f4ed22329dbc
+_checksum_arm64=d3c2a93733e2b3349ddf141ac48ae6725ff1c61fe73fdc67027f778864c2eace
 case "$XBPS_TARGET_MACHINE" in
 	x86_64*) _deb_arch=amd64; checksum="$_checksum_amd64" ;;
 	aarch64*) _deb_arch=arm64; checksum="$_checksum_arm64" ;;
@@ -38,7 +38,7 @@ do_install() {
 
 	vmkdir usr/share/applications
 	vinstall usr/share/applications/vesktop.desktop 644 usr/share/applications
-	vcopy "usr/share/icons/*" usr/share/icons
+	vinstall usr/share/icons/hicolor/scalable/apps/vesktop.svg 644 usr/share/icons/hicolor/scalable/apps
 	vcopy "usr/share/doc/*" usr/share/doc
 
 	vmkdir usr/bin

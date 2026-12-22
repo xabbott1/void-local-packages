@@ -1,6 +1,6 @@
 # Template file for 'joplin'
 pkgname=joplin
-version=3.7.24
+version=3.7.27
 revision=1
 create_wrksrc=yes
 archs="x86_64"
@@ -11,7 +11,7 @@ maintainer="xabbott <xabbott@localhost>"
 license="AGPL-3.0-or-later"
 homepage="https://joplinapp.org/"
 distfiles="https://objects.joplinusercontent.com/v${version}/Joplin-${version}.AppImage"
-checksum=64d544b8c865b53d975d1cc9438300465be860dfd9b6c7d4bb6f66a9f3777584
+checksum=c015ff90600864ce4498b2a56166a86fbfef1afc5b4e7f0e294f1c9cefc89b57
 depends="desktop-file-utils hicolor-icon-theme"
 
 # The AppImage is already what we ship; xbps-src cannot unpack it itself

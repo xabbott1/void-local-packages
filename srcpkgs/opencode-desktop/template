@@ -1,6 +1,6 @@
 # Template file for 'opencode-desktop'
 pkgname=opencode-desktop
-version=2.6.6
+version=2.6.7
 revision=1
 archs="x86_64 aarch64"
 short_desc="Native desktop client for the OpenCode coding agent"
@@ -9,8 +9,8 @@ license="MIT"
 homepage="https://opencode.ai"
 changelog="https://github.com/anomalyco/opencode/releases"
 
-_checksum_amd64=be39967703c866ae75b9fe7cb30be967316b3bba93a506536f5f57f13e3fc98a
-_checksum_arm64=5aa1540be3658a0d4a89bfd71e9469e214bfc18508b14b637e4bd4d47fe2c031
+_checksum_amd64=f328f3c9c6653a03705f5e2eb962e98198183f3320816abe133cd9c8b94b0d0e
+_checksum_arm64=cc5722fa87ee6aadd6cab9f82905b7421f2409261ece9bf587d545bb93f4ffc5
 case "$XBPS_TARGET_MACHINE" in
 	x86_64*) _deb_arch=amd64; checksum="$_checksum_amd64" ;;
 	aarch64*) _deb_arch=arm64; checksum="$_checksum_arm64" ;;
@@ -28,6 +28,7 @@ nopie=yes
 nostrip=yes
 noshlibprovides=yes
 noverifyrdeps=yes
+ignore_elf_files="/usr/share/opencode/opencode-cli"
 
 do_extract() {
 	ar x "${XBPS_SRCDISTDIR}/${pkgname}-${version}/opencode-desktop-linux-${_deb_arch}.deb"
