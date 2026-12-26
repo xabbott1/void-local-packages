@@ -18,7 +18,7 @@ Personal `xbps-src` package templates for Void Linux.
 * **vesktop** (`1.7.3`) — Custom Discord desktop client (repacked from the upstream `.deb`; x86_64 verified, aarch64 templated).
 * **vm-curator** (`1.5.0`) — TUI application to manage a QEMU VM library (compiled from source; depends on `qemu-system-amd64`, `qemu-img`, and `bash`).
 * **YACReader** (`10.6.0`) — Comic reader and library manager (CMake/Qt6 build with libarchive and Poppler PDF backends; overrides the older template in `void-packages`).
-* **zapfast** (`0.22.2`) — Fast native WhatsApp client written in Rust and egui (prebuilt binary; x86_64 only).
+* **zapfast** (`0.22.2`) — Fast native WhatsApp client written in Rust and egui (Cargo build; x86_64 only).
 
 ## Checking for Updates
 

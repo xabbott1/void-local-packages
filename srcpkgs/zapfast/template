@@ -1,26 +1,22 @@
 # Template file for 'zapfast'
 pkgname=zapfast
 version=0.22.2
-revision=1
+revision=2
 archs="x86_64"
+build_style=cargo
+hostmakedepends="clang cmake perl pkg-config"
+makedepends="alsa-lib-devel openssl-devel pipewire-devel sqlcipher-devel"
 depends="alsa-lib libpipewire libglvnd libxkbcommon libxkbcommon-x11
- wayland libX11 libxcb libXcursor libXi libXrandr"
+ libssl3 sqlcipher wayland libX11 libxcb libXcursor libXi libXrandr"
 short_desc="Fast native WhatsApp client written in Rust and egui"
 maintainer="xabbott <xabbott@localhost>"
 license="MIT, GPL-2.0-only"
 homepage="https://zapfast.rocks"
 changelog="https://github.com/crmne/zapfast/releases"
-distfiles="https://github.com/crmne/zapfast/releases/download/v${version}/zapfast-v${version}-x86_64-unknown-linux-gnu.tar.gz"
-checksum=183b5caadbf78bb883ef1d04383a4365fb991dcf29748a6b37cffd3c98fef740
-# Prebuilt Rust binary: keep the upstream binary untouched.
-nopie=yes
-nostrip=yes
-noshlibprovides=yes
-noverifyrdeps=yes
+distfiles="https://github.com/crmne/zapfast/archive/refs/tags/v${version}.tar.gz"
+checksum=c6e7ca03e11dcb79d15cf0be9067b46ca83bd3406527d4f97b51954139dc99e7
 
-do_install() {
-	vbin zapfast
-
+post_install() {
 	vmkdir usr/share/applications
 	vinstall packaging/applications/zapfast.desktop 644 usr/share/applications
 
