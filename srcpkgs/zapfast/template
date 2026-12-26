@@ -1,0 +1,33 @@
+# Template file for 'zapfast'
+pkgname=zapfast
+version=0.22.2
+revision=1
+archs="x86_64"
+depends="alsa-lib libpipewire libglvnd libxkbcommon libxkbcommon-x11
+ wayland libX11 libxcb libXcursor libXi libXrandr"
+short_desc="Fast native WhatsApp client written in Rust and egui"
+maintainer="xabbott <xabbott@localhost>"
+license="MIT, GPL-2.0-only"
+homepage="https://zapfast.rocks"
+changelog="https://github.com/crmne/zapfast/releases"
+distfiles="https://github.com/crmne/zapfast/releases/download/v${version}/zapfast-v${version}-x86_64-unknown-linux-gnu.tar.gz"
+checksum=183b5caadbf78bb883ef1d04383a4365fb991dcf29748a6b37cffd3c98fef740
+# Prebuilt Rust binary: keep the upstream binary untouched.
+nopie=yes
+nostrip=yes
+noshlibprovides=yes
+noverifyrdeps=yes
+
+do_install() {
+	vbin zapfast
+
+	vmkdir usr/share/applications
+	vinstall packaging/applications/zapfast.desktop 644 usr/share/applications
+
+	vmkdir usr/share/icons/hicolor/scalable/apps
+	vinstall packaging/icons/zapfast.svg 644 usr/share/icons/hicolor/scalable/apps
+
+	vlicense LICENSE
+	vdoc README.md
+	vdoc THIRD-PARTY-NOTICES.md
+}
